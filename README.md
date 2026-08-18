@@ -23,7 +23,7 @@ AI-generated text has tells. Wikipedia's [Signs of AI Writing](https://en.wikipe
 ```bash
 # In Claude Code:
 /plugin marketplace add aplaceforallmystuff/marketplace
-/plugin install the-antislop@jim-christian
+/plugin install the-antislop@aplaceforallmystuff
 ```
 
 <details>
