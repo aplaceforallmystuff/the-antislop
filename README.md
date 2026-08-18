@@ -1,14 +1,15 @@
-# The AntiSlop
+# The Antislop
 
-[![Oathe Security](https://img.shields.io/endpoint?url=https%3A%2F%2Faudit-engine.oathe.ai%2Fapi%2Fbadge%2Faplaceforallmystuff%2Fthe-antislop&style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCcgZmlsbD0nd2hpdGUnPjxwYXRoIGQ9J00xMiAyQzkuMjQgMiA3IDQuMjQgNyA3djNINmMtMS4xIDAtMiAuOS0yIDJ2OGMwIDEuMS45IDIgMiAyaDEyYzEuMSAwIDItLjkgMi0ydi04YzAtMS4xLS45LTItMi0yaC0xVjdjMC0yLjc2LTIuMjQtNS01LTV6bTMgMTBIOVY3YzAtMS42NiAxLjM0LTMgMy0zczMgMS4zNCAzIDN2M3onLz48L3N2Zz4=&labelColor=000000&cacheSeconds=3600)](https://oathe.ai/report/aplaceforallmystuff/the-antislop)
-[![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-blue?style=flat-square)](https://claude.ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+*Detect and fix AI-generated writing patterns (slop).*
 
-![Architecture](docs/images/architecture-diagram.png)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-6C5CE7)
+
+![The Antislop](docs/images/architecture-diagram.png)
 
 A Claude Code skill that detects and **fixes** AI-generated writing patterns. More comprehensive than detection alone — it actually rewrites the problems.
 
-## Why This Exists
+## Why
 
 AI-generated text has tells. Wikipedia's [Signs of AI Writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) documents 24 patterns. But detection alone isn't enough. You need a tool that:
 
@@ -17,36 +18,38 @@ AI-generated text has tells. Wikipedia's [Signs of AI Writing](https://en.wikipe
 3. **Actually fixes problems** — Editor mode rewrites, not just flags
 4. **Catches structural tells** — Staccato fragments, manufactured personality, uniformity
 
-## Installation
-
-### Option 1: Skills CLI
+## Install
 
 ```bash
-npx skills add aplaceforallmystuff/the-antislop
+# In Claude Code:
+/plugin marketplace add aplaceforallmystuff/marketplace
+/plugin install the-antislop@jim-christian
 ```
 
-### Option 2: Clone to skills directory
+<details>
+<summary>Manual install (without the marketplace)</summary>
 
 ```bash
 mkdir -p ~/.claude/skills
 git clone https://github.com/aplaceforallmystuff/the-antislop.git ~/.claude/skills/the-antislop
 ```
+</details>
 
-## Usage
+## Use cases
 
-In Claude Code, Claude Desktop, or any Claude interface with skill support:
+- Use it when a draft "sounds like AI" and you want the specific tells named and fixed.
+- Use it as a final pass before publishing any AI-assisted content.
+- Use it to humanize AI-generated text — cut Tier 1 phrases, break up staccato fragments, vary sentence rhythm.
+- Use it to check a draft against the Horoscope Test before it goes out under your byline.
+- Use it to audit without editing — request "audit only" when you just want the slop score.
 
-```
-/antislop
+## How it works
 
-[paste your text here]
-```
-
-Or ask Claude directly:
-
-```
-Run antislop on this draft: [your text]
-```
+1. **Run the Horoscope Test** — Could anyone have written this for anyone?
+2. **Scan for patterns** — 45+ known AI tells across 6 categories
+3. **Calculate slop score** — Tiered severity with quantifiable scoring
+4. **Apply fixes** — Editor mode rewrites problems, not just flags them
+5. **Report changes** — Before/after for every fix applied
 
 ## The Horoscope Test
 
@@ -94,7 +97,7 @@ If yes, it's slop. Like a horoscope — technically applicable to everyone, reso
 
 ## Editor Mode
 
-Unlike detection-only tools, The AntiSlop **fixes problems** by default:
+Unlike detection-only tools, The Antislop **fixes problems** by default:
 
 1. Removes Tier 1 phrases
 2. Deduplicates Tier 2 phrases
@@ -105,6 +108,20 @@ Unlike detection-only tools, The AntiSlop **fixes problems** by default:
 Request "audit only" if you just want detection without edits.
 
 ## Example
+
+In Claude Code, Claude Desktop, or any Claude interface with skill support:
+
+```
+/antislop
+
+[paste your text here]
+```
+
+Or ask Claude directly:
+
+```
+Run antislop on this draft: [your text]
+```
 
 **Before:**
 > Let's delve into how AI is revolutionizing the landscape. It's worth noting that these game-changing tools are unlocking potential at scale. The speed is impressive. The quality is enhanced. The adoption is growing.
@@ -133,7 +150,7 @@ Part of the [aplaceforallmystuff](https://skills.sh/aplaceforallmystuff) skills 
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
 
 ## Author
 
