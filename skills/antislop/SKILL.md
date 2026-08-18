@@ -1,10 +1,10 @@
 ---
 name: antislop
-description: Detect and fix AI-generated writing patterns (slop). Comprehensive detection with 45+ patterns across 3 severity tiers, scoring system, and editor mode that directly fixes problems. Use when scanning any content for AI tells, auditing drafts before publishing, checking if writing "sounds like AI", humanizing AI-generated text, or verifying content authenticity. Trigger on "check for slop", "does this sound like AI", "humanize this", "AI audit", "slop check", "clean up AI writing", or any request to detect/remove artificial-sounding patterns. Also use proactively before publishing any AI-assisted content.
+description: Detect and fix AI-generated writing patterns (slop). Comprehensive detection with 50+ patterns across 3 severity tiers, structure weighted above lexical tells, scoring system, and editor mode that directly fixes problems. Use when scanning any content for AI tells, auditing drafts before publishing, checking if writing "sounds like AI", humanizing AI-generated text, or verifying content authenticity. Trigger on "check for slop", "does this sound like AI", "humanize this", "AI audit", "slop check", "clean up AI writing", or any request to detect/remove artificial-sounding patterns. Also use proactively before publishing any AI-assisted content.
 use_when: User wants to detect AI patterns, audit content authenticity, humanize AI text, check for slop, or verify writing doesn't sound AI-generated before publishing.
 user-invocable: true
 tools: [Read, Edit, Write]
-last-refreshed: 2026-02-14
+last-refreshed: 2026-08-18
 ---
 
 # The AntiSlop
@@ -52,18 +52,20 @@ Please run antislop on this: [your text]
 ## How It Works
 
 1. **Run the Horoscope Test** - Could anyone have written this for anyone?
-2. **Scan for patterns** - 45+ known AI tells across 6 categories
+2. **Scan for patterns** - 50+ known AI tells across 6 categories, structure weighted above vocabulary
 3. **Calculate slop score** - Tiered severity with quantifiable scoring
 4. **Apply fixes** - Editor mode rewrites problems, not just flags them
 5. **Report changes** - Before/after for every fix applied
 
 ---
 
-## Detection Patterns (35+)
+## Detection Patterns (50+, structure-weighted)
 
-### Tier 1: Almost Always AI (Remove Immediately)
+### Tier 1: AI-vocabulary density (weight the cluster, not the word)
 
-These phrases are so strongly associated with AI that their presence alone suggests unedited output.
+These words were near-certain AI tells in the 2023–2024 GPT-3.5/4 era. **Frontier models in 2025–2026 emit the loudest of them far less**, so a single hit now means little — treat this as a *density probe*, not a blocklist. Three or more clustered in a passage is still a reliable tell; one "leverage" in isolation usually is not. Score the density (see Scoring), not each word.
+
+**Legacy signals — weakened, still worth flagging in clusters:**
 
 | Pattern | Example | Fix |
 |---------|---------|-----|
@@ -73,22 +75,33 @@ These phrases are so strongly associated with AI that their presence alone sugge
 | Unlock potential | "Unlock your potential..." | Remove entirely |
 | Leverage (as verb) | "Leverage these insights..." | "Use" |
 | It's worth noting | "It's worth noting that..." | Just state the thing |
-| Moreover/Furthermore | "Moreover, this approach..." | Remove or use "Also" |
 | Today's digital landscape | "In today's digital landscape..." | Remove |
 | Cutting-edge | "Cutting-edge solutions..." | Remove |
-| Pivotal moment | "Marking a pivotal moment in..." | State what happened |
 | Tapestry (abstract) | "A rich tapestry of influences..." | Remove or be specific |
-| Intricate/intricacies | "The intricacies of..." | "Details of" or remove |
-| Showcase (as verb) | "Showcasing their commitment..." | "Shows" or describe what happened |
 | Vibrant | "A vibrant community of..." | Remove or use specific detail |
 | Interplay | "The interplay between X and Y..." | "How X and Y affect each other" |
 | Garner | "Garnering attention from..." | "Got attention from" or be specific |
-| Align with | "Aligning with broader trends..." | State the actual relationship |
 
-**Research evidence:**
+**Current signals — the vocabulary today's models still lean on:**
+
+| Pattern | Example | Fix |
+|---------|---------|-----|
+| Underscore/underscores | "This underscores the importance of..." | "This shows" or state it plainly |
+| Testament to | "A testament to their dedication..." | State the evidence directly |
+| Stands as / serves as | "Stands as a reminder that..." | "is" — or describe what happened |
+| Boasts | "The platform boasts 40 integrations" | "has" |
+| Navigate (metaphorical) | "Navigating the complexities of..." | "Dealing with" or be specific |
+| Realm | "In the realm of..." | "In" |
+| Foster | "Fostering a culture of..." | "Building" or "encouraging" |
+| Ever-evolving / ever-changing | "The ever-evolving landscape of AI" | Remove; name the actual change |
+| Seamless / seamlessly | "A seamless integration" | Describe what it actually does |
+| Landscape (abstract) | "The competitive landscape" | Name the actual field or players |
+
+**Research evidence (lexical tells peaked 2023–2024; density-based detection ages better than any word list):**
 - Finnish study (56,878 essays): "delve" usage increased 10.45x post-ChatGPT
 - Georgia Tech (168.3M articles): "delve" went from 0.31 to 7.9 per 1,000 papers in Q1 2024
 - Biomedical study: co-usage of "delve," "realm," "underscore" increased up to 85x in 2023-2024
+- **2025–2026 shift:** frontier models were tuned against the loudest 2023 tells, so detection now leans on *structure* (below), where the signal has held.
 
 ### Tier 2: Suspicious When Repeated
 
@@ -130,6 +143,9 @@ Fine individually, problematic together.
 | 5 | **Vague attributions** | "Experts believe it plays a crucial role" | "according to a 2019 survey by..." |
 | 6 | **Formulaic challenges** | "Despite challenges... continues to thrive" | Specific facts about actual challenges |
 | 7 | **Outline-like conclusions** | "Challenges" section ending with optimistic outlook | Remove or replace with actual analysis |
+| 8 | **Fabricated precision** | "cut deploy time by 47%" with no source | Cite the source, or use an honest range, or cut the number |
+
+**Fabricated precision** is a current-model tell: a suspiciously exact figure (47%, 3.2x, "over 10,000 hours") presented without a citation, to manufacture authority. Flag any hard statistic that has no source attached.
 
 ---
 
@@ -138,7 +154,9 @@ Fine individually, problematic together.
 | # | Pattern | Before | After |
 |---|---------|--------|-------|
 | 7 | **Copula avoidance** | "serves as... features... boasts..." | "is... has..." |
-| 8 | **Negative parallelisms** | "It's not just X, it's Y" | State the point directly |
+| 8a | **Negative parallelism — "Not X, but Y"** | "It's not about the tools, it's about the process" | State the point directly |
+| 8b | **Negative parallelism — "Not just X, but also Y"** | "Not just faster, but also cheaper" | Say what it is; drop the setup |
+| 8c | **Negative parallelism — "X rather than Y"** | "By removing tools rather than adding them" | State the action plainly |
 | 9 | **Rule of three** | "innovation, inspiration, and insights" | Use natural number of items |
 | 10 | **Synonym cycling** | "protagonist... main character... central figure..." | "protagonist" (repeat when clearest) |
 | 11 | **False ranges** | "from the Big Bang to dark matter" | List topics directly |
@@ -157,6 +175,8 @@ Fine individually, problematic together.
 | 17 | **List addiction** | Everything becomes bullets | Convert to prose where appropriate |
 | 18 | **Curly quotes** | Use straight quotes consistently |
 | 19 | **Unnecessary tables** | 3-row table that should be a sentence | Convert to prose |
+| 20 | **Inline-header vertical lists** | "**The problem:** X. **The cause:** Y. **The fix:** Z." | Write as prose; bolded-lead bullets are a strong current tell |
+| 21 | **Heading-level anomalies** | Skipped levels, a wall of H1s, or thematic breaks (`---`) dropped between every section | Use a normal, nested heading structure |
 
 ---
 
@@ -251,6 +271,31 @@ Headers that promise insight but deliver template structure:
 
 **Fix:** Replace with descriptive headers that summarize the actual content.
 
+### Engagement-Bait Openers
+
+Rhetorical hooks that fake a conversation to manufacture interest:
+
+- "What if I told you..."
+- "Ever wondered why...?"
+- "Let's be honest:"
+- "Picture this:"
+- "Here's the thing —"
+
+**Fix:** Open with the actual claim or the specific detail. Trust the reader to keep reading because the content is worth it.
+
+### Trailing Affirmations
+
+A short reassurance tacked onto a sentence to soften or self-approve:
+
+**Before:**
+> Automation frees people to do what they do best. And that's a good thing.
+> The tool handles the boring parts — which is exactly what you want.
+
+**After:**
+> Automation frees people from the boring parts.
+
+The affirmation adds no information. Cut it.
+
 ---
 
 ## Filler and Hedging
@@ -265,16 +310,23 @@ Headers that promise insight but deliver template structure:
 
 ## Scoring System
 
+Structure is weighted above vocabulary: modern models were tuned against the loudest lexical tells, so a clean-sounding passage can still be structurally slop.
+
 | Pattern Type | Points |
 |--------------|--------|
-| Each Tier 1 phrase | +3 |
+| Each Tier 1 word (isolated) | +1 |
+| Tier 1 cluster (3+ in a passage) | +4 |
 | Each Tier 2 phrase (repeated) | +2 |
 | Tier 3 cluster (3+ in section) | +2 |
 | Failed horoscope test | +5 |
 | Staccato fragment spam (per instance) | +4 |
 | Sentence uniformity detected | +3 |
-| Comparator sentences (per instance) | +2 |
+| Comparator / negative parallelism (per instance) | +3 |
+| Inline-header vertical list | +3 |
 | Manufactured personality | +4 |
+| Engagement-bait opener | +2 |
+| Trailing affirmation | +1 |
+| Fabricated precision (unsourced stat) | +2 |
 | Self-promotional framing | +5 |
 | Template headers (per instance) | +2 |
 
