@@ -152,6 +152,10 @@ Part of the [aplaceforallmystuff](https://skills.sh/aplaceforallmystuff) skills 
 
 MIT — see [LICENSE](LICENSE).
 
+## Need help putting AI tools to work?
+
+I build tools like this one, and I help teams use AI in their writing and their work without lowering the standard: implementation, security review and training. See [jimchristian.net/work](https://jimchristian.net/work/) or book a [discovery session](https://jimchristian.net/discovery/).
+
 ## Author
 
 Jim Christian ([@jimchristian](https://jimchristian.net))
